@@ -6,7 +6,7 @@
   "status_badge": "AI Safety & Evaluation · Open to Research Fellowships",
   "greeting": "Hi, I'm Sarthak.",
   "tagline": "Computer Engineering undergraduate exploring the intersection of mathematics, code, and AI safety.",
-  "affiliation": "Your University · Department of Computer Engineering",
+  "affiliation": "Purbanchal University · Department of Computer Engineering",
   "location": "Biratnagar, Nepal",
   "bio": "I'm Third Year Computer Engineering student who enjoys turning mathematical ideas into clear, working code. Lately, I've been diving into AI evaluations and safety—building small, transparent experiments I can understand and explain from first principles.",
   "about": {
@@ -43,13 +43,7 @@
     "demo_path": "../projects/01-eval-calibration/demo/index.html",
     "walkthrough_path": "../projects/01-eval-calibration/MATH_WALKTHROUGH.md",
     "code_path": "../projects/01-eval-calibration/src/calibration_eval/metrics.py",
-    "stack": [
-      "Python",
-      "NumPy",
-      "Probability",
-      "HTML5 Canvas",
-      "unittest"
-    ],
+    "stack": ["Python", "NumPy", "Probability", "HTML5 Canvas", "unittest"],
     "highlights": [
       "Shows how two models with identical 62.7% accuracy can have wildly different reliability (ECE 0.043 vs. 0.138).",
       "Implements post-hoc temperature scaling from scratch, cutting ECE from 0.1383 to 0.0455.",
