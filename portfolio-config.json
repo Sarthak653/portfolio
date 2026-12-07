@@ -1,0 +1,88 @@
+{
+  "name": "Sarthak Rimal",
+  "initials": "SR",
+  "handle": "Sarthak",
+  "photo": "profile.jpg",
+  "status_badge": "AI Safety & Evaluation · Open to Research Fellowships",
+  "greeting": "Hi, I'm Sarthak.",
+  "tagline": "Computer Engineering undergraduate exploring the intersection of mathematics, code, and AI safety.",
+  "affiliation": "Your University · Department of Computer Engineering",
+  "location": "Biratnagar, Nepal",
+  "bio": "I'm Third Year Computer Engineering student who enjoys turning mathematical ideas into clear, working code. Lately, I've been diving into AI evaluations and safety—building small, transparent experiments I can understand and explain from first principles.",
+  "about": {
+    "who_i_am": "I'm in my 5th semester of B.E. Computer Engineering. My favorite part of CS is where probability, linear algebra, and clean programming meet—understanding not just how to call a library, but why the math underneath works.",
+    "what_im_pursuing": "I'm currently studying foundational AI safety and evaluation methods as I prepare for research fellowship applications. Rather than rushing through dozens of papers, I focus on learning one core concept deeply at a time.",
+    "what_projects_are_about": "My projects are small, reproducible experiments paired with interactive browser visuals. Each one takes a real question in AI reliability—like overconfident predictions or small-benchmark noise—and tests it transparently from scratch."
+  },
+  "currently": [
+    {
+      "label": "Studying",
+      "value": "Statistical AI Evals, Calibration & Alignment Basics"
+    },
+    {
+      "label": "Building",
+      "value": "Interactive math-first Python & Canvas experiments"
+    },
+    {
+      "label": "Goal",
+      "value": "AI Safety / ML Research Fellowship (2027)"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/Sarthak653",
+    "linkedin": "https://www.linkedin.com/in/thesarthakrimal/",
+    "X": "https://x.com/thesarthakrimal",
+    "email": "sarthakrimal653@gmail.com",
+    "resume": ""
+  },
+  "featured_project": {
+    "id": "01-eval-calibration",
+    "title": "Eval Calibration & Selective Abstention",
+    "tag": "Project 01 · AI Evals & Reliability",
+    "summary": "When an AI says it is 90% sure, how often is it actually right? This project builds calibration metrics, temperature scaling, an abstention gate, and honest small-sample error bars from scratch in NumPy.",
+    "demo_path": "../projects/01-eval-calibration/demo/index.html",
+    "walkthrough_path": "../projects/01-eval-calibration/MATH_WALKTHROUGH.md",
+    "code_path": "../projects/01-eval-calibration/src/calibration_eval/metrics.py",
+    "stack": [
+      "Python",
+      "NumPy",
+      "Probability",
+      "HTML5 Canvas",
+      "unittest"
+    ],
+    "highlights": [
+      "Shows how two models with identical 62.7% accuracy can have wildly different reliability (ECE 0.043 vs. 0.138).",
+      "Implements post-hoc temperature scaling from scratch, cutting ECE from 0.1383 to 0.0455.",
+      "Demonstrates confidence-gated abstention and paired bootstrap error bars on small benchmarks."
+    ]
+  },
+  "foundations": [
+    "Probability & Statistics",
+    "Linear Algebra",
+    "Calculus & Optimization",
+    "Data Structures & Algorithms",
+    "Python & NumPy"
+  ],
+  "reading_notes": [
+    {
+      "citation": "Guo et al. (2017)",
+      "title": "On Calibration of Modern Neural Networks",
+      "takeaway": "Why neural networks become overconfident and how scalar temperature T calibrates probabilities."
+    },
+    {
+      "citation": "Murphy (1973)",
+      "title": "A New Vector Partition of the Probability Score",
+      "takeaway": "Separating calibration (Reliability) from ranking power (Resolution) via Brier decomposition."
+    },
+    {
+      "citation": "Geifman & El-Yaniv (2017)",
+      "title": "Selective Classification for Deep Neural Networks",
+      "takeaway": "Trading coverage for lower error risk using confidence-based abstention curves."
+    },
+    {
+      "citation": "Miller (2024)",
+      "title": "Adding Error Bars to Evals",
+      "takeaway": "Why small LLM benchmarks need Wilson intervals and paired bootstrap resampling."
+    }
+  ]
+}

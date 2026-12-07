@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Your Name</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="nav-name">Your Name</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#reading" class="hide-mobile">Reading</a>
+        <a href="#contact" class="hide-mobile">Contact</a>
+        <button class="theme-btn" id="theme-toggle" type="button">Light</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Personal Hero (Who I am & What I'm Pursuing) -->
+    <section class="hero" aria-label="Personal introduction">
+      <div>
+        <div class="status-pill">
+          <span class="pulse" aria-hidden="true"></span>
+          <span id="hero-status">5th Sem Computer Engineering · Seeking AI Safety Fellowships</span>
+        </div>
+        <h1 id="hero-greeting">Hi, I'm Your Name.</h1>
+        <p class="hero-tagline" id="hero-tagline"></p>
+        <p class="hero-bio" id="hero-bio"></p>
+        <div class="hero-actions" id="hero-links"></div>
+      </div>
+
+      <div class="portrait-wrap">
+        <div class="portrait-card">
+          <div class="portrait-media" id="portrait-media"></div>
+          <div class="portrait-meta">
+            <div class="portrait-name" id="portrait-name">Your Name</div>
+            <div class="portrait-sub" id="portrait-affiliation">Your University · Computer Engineering</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Me & What My Projects Are About -->
+    <section class="section" id="about">
+      <div class="section-header">
+        <div class="section-index">01 / ABOUT ME</div>
+        <h2>Who I Am &amp; What I'm Pursuing</h2>
+        <p class="section-desc">
+          A quick snapshot of my background, what I'm currently learning, and the philosophy behind my work.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-cell">
+          <div class="cell-kicker">Background</div>
+          <h3>Who I Am</h3>
+          <p id="about-who"></p>
+        </article>
+        <article class="about-cell">
+          <div class="cell-kicker">Direction</div>
+          <h3>What I'm Pursuing</h3>
+          <p id="about-pursuing"></p>
+        </article>
+        <article class="about-cell">
+          <div class="cell-kicker">Approach</div>
+          <h3>What My Projects Are About</h3>
+          <p id="about-projects"></p>
+        </article>
+      </div>
+
+      <div class="currently-strip" id="currently-strip"></div>
+      <div class="chips-row" id="foundations-chips"></div>
+    </section>
+
+    <!-- 3. Projects Section -->
+    <section class="section" id="projects">
+      <div class="section-header">
+        <div class="section-index">02 / PROJECTS</div>
+        <h2>Featured Project</h2>
+        <p class="section-desc">
+          I'd rather build one transparent, mathematical project I understand completely than three I can't explain.
+        </p>
+      </div>
+
+      <article class="project-overview">
+        <div>
+          <span class="project-badge" id="proj-tag">Project 01</span>
+          <h3 id="proj-title"></h3>
+          <p id="proj-summary"></p>
+          <div class="stack-pills" id="proj-stack"></div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="cta-demo" href="../projects/01-eval-calibration/demo/index.html">
+              Open Full Interactive Lab &rarr;
+            </a>
+            <a class="btn" id="cta-walkthrough" href="../projects/01-eval-calibration/MATH_WALKTHROUGH.md">
+              Math Walkthrough
+            </a>
+            <a class="btn" id="cta-code" href="../projects/01-eval-calibration/src/calibration_eval/metrics.py">
+              Python Code
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="cell-kicker" style="margin-bottom:0.65rem;">Key Takeaways</div>
+          <ul class="highlights-list" id="proj-highlights"></ul>
+        </div>
+      </article>
+
+      <!-- Live Interactive Instruments (Ciechanowski-style preview of Project 01) -->
+      <div class="instrument-grid">
+        <div class="instrument-pane">
+          <div class="pane-top">
+            <div>
+              <h3 class="pane-title">Interactive Preview A · Confidence vs. Reality</h3>
+              <p class="pane-sub">
+                Scrub temperature <code>T</code> to see how post-hoc scaling aligns an overconfident model's stated confidence with reality.
+              </p>
+            </div>
+            <div class="preset-pills" role="group" aria-label="Temperature presets">
+              <button class="preset-btn active" data-temp="1.00" type="button">Raw</button>
+              <button class="preset-btn" data-temp="2.63" type="button">Fit T*</button>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="cal-canvas" aria-label="Interactive calibration curve"></canvas>
+            <div class="canvas-hint">Hover curve to inspect · Drag slider</div>
+          </div>
+
+          <div class="slider-row">
+            <span class="slider-label">Temperature T</span>
+            <input type="range" id="temp-slider" min="0.45" max="3.80" step="0.01" value="1.00" />
+            <span class="slider-readout" id="temp-readout">1.00</span>
+          </div>
+
+          <div class="telemetry">
+            <div class="tele-cell">
+              <div class="tele-label">Accuracy</div>
+              <div class="tele-val" id="tele-acc">62.7%</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-label">ECE &darr;</div>
+              <div class="tele-val bad" id="tele-ece">0.1383</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-label">NLL &darr;</div>
+              <div class="tele-val" id="tele-nll">0.6821</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="instrument-pane">
+          <div class="pane-top">
+            <div>
+              <h3 class="pane-title">Interactive Preview B · The "I Don't Know" Gate</h3>
+              <p class="pane-sub">
+                Drag the threshold gate <code>&tau;</code> right to abstain on low-confidence prompts and reduce wrong answers.
+              </p>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="gate-canvas" aria-label="Interactive abstention threshold gate"></canvas>
+            <div class="canvas-hint">Drag directly on canvas or use slider</div>
+          </div>
+
+          <div class="slider-row">
+            <span class="slider-label">Threshold &tau;</span>
+            <input type="range" id="tau-slider" min="0.00" max="0.92" step="0.01" value="0.58" />
+            <span class="slider-readout" id="tau-readout">0.58</span>
+          </div>
+
+          <div class="telemetry">
+            <div class="tele-cell">
+              <div class="tele-label">Coverage</div>
+              <div class="tele-val" id="tele-cov">--</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-label">Answered Acc &uarr;</div>
+              <div class="tele-val good" id="tele-sel-acc">--</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-label">Errors Caught</div>
+              <div class="tele-val" id="tele-caught">--</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Reading & Study Log -->
+    <section class="section" id="reading">
+      <div class="section-header">
+        <div class="section-index">03 / READING LOG</div>
+        <h2>Papers I'm Studying Alongside the Code</h2>
+      </div>
+
+      <div class="reading-table" id="reading-table"></div>
+    </section>
+
+    <!-- 5. Contact -->
+    <section class="contact-banner" id="contact">
+      <div>
+        <h3>Let's Connect</h3>
+        <p>
+          Always happy to chat about AI evaluations, safety fellowships, undergraduate research, or math-first coding projects.
+        </p>
+      </div>
+      <div class="hero-actions" id="contact-links"></div>
+    </section>
+
+    <footer>
+      <div><span id="footer-name">Your Name</span> &middot; Computer Engineering (Sem 5)</div>
+      <div>Edit your photo, bio &amp; links in <code>portfolio-config.json</code></div>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
