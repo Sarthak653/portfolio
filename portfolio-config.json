@@ -1,14 +1,13 @@
 {
   "name": "Sarthak Rimal",
   "initials": "SR",
-  "handle": "Sarthak",
   "photo": "profile.jpg",
   "status_badge": "AI Safety & Evaluation · Open to Research Fellowships",
   "greeting": "Hi, I'm Sarthak.",
   "tagline": "Computer Engineering undergraduate exploring the intersection of mathematics, code, and AI safety.",
   "affiliation": "Purbanchal University · Department of Computer Engineering",
   "location": "Biratnagar, Nepal",
-  "bio": "I'm Third Year Computer Engineering student who enjoys turning mathematical ideas into clear, working code. Lately, I've been diving into AI evaluations and safety—building small, transparent experiments I can understand and explain from first principles.",
+  "bio": "I'm a third-year Computer Engineering student who enjoys turning mathematical ideas into clear, working code. Lately, I've been diving into AI evaluations and safety—building small, transparent experiments I can understand and explain from first principles.",
   "about": {
     "who_i_am": "I'm in my 5th semester of B.E. Computer Engineering. My favorite part of CS is where probability, linear algebra, and clean programming meet—understanding not just how to call a library, but why the math underneath works.",
     "what_im_pursuing": "I'm currently studying foundational AI safety and evaluation methods as I prepare for research fellowship applications. Rather than rushing through dozens of papers, I focus on learning one core concept deeply at a time.",
@@ -31,12 +30,11 @@
   "links": {
     "github": "https://github.com/Sarthak653",
     "linkedin": "https://www.linkedin.com/in/thesarthakrimal/",
-    "X": "https://x.com/thesarthakrimal",
+    "x": "https://x.com/thesarthakrimal",
     "email": "sarthakrimal653@gmail.com",
     "resume": ""
   },
   "featured_project": {
-    "id": "01-eval-calibration",
     "title": "Eval Calibration & Selective Abstention",
     "tag": "Project 01 · AI Evals & Reliability",
     "summary": "When an AI says it is 90% sure, how often is it actually right? This project builds calibration metrics, temperature scaling, an abstention gate, and honest small-sample error bars from scratch in NumPy.",

@@ -1,83 +1,70 @@
-const DEFAULT_CONFIG = {
-  name: "Sarthak Rimal",
-  initials: "SR",
+// portfolio-config.json is the single source of truth for all content.
+// These defaults exist only so a missing/partial config can never crash the page.
+const DEFAULTS = {
+  name: "Your Name",
+  initials: "",
   photo: "",
-  status_badge: "AI Safety & Evaluation · Open to Research Fellowships",
-  greeting: "Hi, I'm Sarthak.",
-  tagline:
-    "Computer Engineering undergraduate exploring the intersection of mathematics, code, and AI safety.",
-  affiliation: "Your University · Department of Computer Engineering",
-  location: "Biratnagar, Nepal",
-  bio: "I'm Third Year Computer Engineering student who enjoys turning mathematical ideas into clear, working code. Lately, I've been diving into AI evaluations and safety—building small, transparent experiments I can understand and explain from first principles.",
-  about: {
-    who_i_am:
-      "I'm in my 5th semester of B.E. Computer Engineering. My favorite part of CS is where probability, linear algebra, and clean programming meet—understanding not just how to call a library, but why the math underneath works.",
-    what_im_pursuing:
-      "I'm currently studying foundational AI safety and evaluation methods as I prepare for research fellowship applications. Rather than rushing through dozens of papers, I focus on learning one core concept deeply at a time.",
-    what_projects_are_about:
-      "My projects are small, reproducible experiments paired with interactive browser visuals. Each one takes a real question in AI reliability—like overconfident predictions or small-benchmark noise—and tests it transparently from scratch.",
-  },
-  currently: [
-    { label: "Studying", value: "Statistical AI Evals, Calibration & Alignment Basics" },
-    { label: "Building", value: "Interactive math-first Python & Canvas experiments" },
-    { label: "Goal", value: "AI Safety / ML Research Fellowship (2027)" },
-  ],
-  links: {
-    github: "https://github.com/Sarthak653",
-    linkedin: "https://www.linkedin.com/in/thesarthakrimal/",
-    X: "https://x.com/thesarthakrimal",
-    email: "sarthakrimal653@gmail.com",
-    resume: "",
-  },
+  status_badge: "",
+  greeting: "",
+  tagline: "",
+  affiliation: "",
+  location: "",
+  bio: "",
+  about: {},
+  currently: [],
+  links: { github: "", linkedin: "", x: "", email: "", resume: "" },
   featured_project: {
-    title: "Eval Calibration & Selective Abstention",
-    tag: "Project 01 · AI Evals & Reliability",
-    summary:
-      "When an AI says it is 90% sure, how often is it actually right? This project builds calibration metrics, temperature scaling, an abstention gate, and honest small-sample error bars from scratch in NumPy.",
-    demo_path: "../projects/01-eval-calibration/demo/index.html",
-    walkthrough_path: "../projects/01-eval-calibration/MATH_WALKTHROUGH.md",
-    code_path: "../projects/01-eval-calibration/src/calibration_eval/metrics.py",
-    stack: ["Python", "NumPy", "Probability", "HTML5 Canvas", "unittest"],
-    highlights: [
-      "Shows how two models with identical 62.7% accuracy can have wildly different reliability (ECE 0.043 vs. 0.138).",
-      "Implements post-hoc temperature scaling from scratch, cutting ECE from 0.1383 to 0.0455.",
-      "Demonstrates confidence-gated abstention and paired bootstrap error bars on small benchmarks.",
-    ],
+    title: "",
+    tag: "",
+    summary: "",
+    demo_path: "",
+    walkthrough_path: "",
+    code_path: "",
+    stack: [],
+    highlights: [],
   },
-  foundations: [
-    "Probability & Statistics",
-    "Linear Algebra",
-    "Calculus & Optimization",
-    "Data Structures & Algorithms",
-    "Python & NumPy",
-    "Git & Unit Testing",
-  ],
-  reading_notes: [
-    {
-      citation: "Guo et al. (2017)",
-      title: "On Calibration of Modern Neural Networks",
-      takeaway:
-        "Why neural networks become overconfident and how scalar temperature T calibrates probabilities.",
-    },
-    {
-      citation: "Murphy (1973)",
-      title: "A New Vector Partition of the Probability Score",
-      takeaway:
-        "Separating calibration (Reliability) from ranking power (Resolution) via Brier decomposition.",
-    },
-    {
-      citation: "Geifman & El-Yaniv (2017)",
-      title: "Selective Classification for Deep Neural Networks",
-      takeaway:
-        "Trading coverage for lower error risk using confidence-based abstention curves.",
-    },
-    {
-      citation: "Miller (2024)",
-      title: "Adding Error Bars to Evals",
-      takeaway:
-        "Why small LLM benchmarks need Wilson intervals and paired bootstrap resampling.",
-    },
-  ],
+  foundations: [],
+  reading_notes: [],
+};
+
+const isStr = (v) => typeof v === "string" && v.trim() !== "";
+
+function mergeConfig(raw) {
+  const src = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const cfg = { ...DEFAULTS, ...src };
+  cfg.about = { ...DEFAULTS.about, ...(src.about || {}) };
+  cfg.links = { ...DEFAULTS.links, ...(src.links || {}) };
+  cfg.featured_project = {
+    ...DEFAULTS.featured_project,
+    ...(src.featured_project || {}),
+  };
+  for (const key of ["currently", "foundations", "reading_notes"]) {
+    if (!Array.isArray(cfg[key])) cfg[key] = DEFAULTS[key];
+  }
+  for (const key of ["stack", "highlights"]) {
+    if (!Array.isArray(cfg.featured_project[key])) {
+      cfg.featured_project[key] = DEFAULTS.featured_project[key];
+    }
+  }
+  if (!isStr(cfg.links.x) && isStr(src.links?.X)) cfg.links.x = src.links.X;
+  return cfg;
+}
+
+const storage = {
+  get(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {
+      /* private mode: theme just won't persist */
+    }
+  },
 };
 
 // ---------- Deterministic Math & Simulation (matches Project 1) ----------
@@ -131,6 +118,12 @@ const GATE_QUERIES = (() => {
   }
   return items;
 })();
+
+// Shared layout & metric constants (single definition — draw + input handlers)
+const CAL_PAD = { l: 44, r: 22, t: 22, b: 36 };
+const GATE_PAD = { l: 22, r: 22, t: 28, b: 36 };
+const ECE_GOOD = 0.06;
+const ECE_BAD = 0.1;
 
 function cssVar(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -189,6 +182,21 @@ function setupCanvas(canvas) {
   return { ctx, w, h };
 }
 
+function roundRectPath(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  if (typeof ctx.roundRect === "function") {
+    ctx.roundRect(x, y, w, h, rad);
+    return;
+  }
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+
 // ---------- Instrument A: Calibration Curve ----------
 let targetT = 1.0;
 let displayT = 1.0;
@@ -199,7 +207,7 @@ function drawCalibrationCanvas() {
   const { ctx, w, h } = setupCanvas(canvas);
   ctx.clearRect(0, 0, w, h);
 
-  const pad = { l: 44, r: 22, t: 22, b: 36 };
+  const pad = CAL_PAD;
   const pw = w - pad.l - pad.r;
   const ph = h - pad.t - pad.b;
   const xS = (v) => pad.l + v * pw;
@@ -252,7 +260,7 @@ function drawCalibrationCanvas() {
   const pts = res.points;
 
   if (pts.length >= 2) {
-    const isCalibrated = res.ece < 0.06;
+    const isCalibrated = res.ece < ECE_GOOD;
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(xS(pts[0].conf), yS(pts[0].acc));
@@ -353,8 +361,7 @@ function drawCalibrationCanvas() {
     ctx.fillStyle = cssVar("--bg-elevated");
     ctx.strokeStyle = cssVar("--border-strong");
     ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.roundRect(boxX, boxY, boxW, 24, 6);
+    roundRectPath(ctx, boxX, boxY, boxW, 24, 6);
     ctx.fill();
     ctx.stroke();
 
@@ -369,7 +376,9 @@ function drawCalibrationCanvas() {
 
   const eceEl = document.getElementById("tele-ece");
   eceEl.textContent = res.ece.toFixed(4);
-  eceEl.className = `tele-val ${res.ece < 0.06 ? "good" : res.ece > 0.1 ? "bad" : ""}`;
+  eceEl.className = `tele-val ${
+    res.ece < ECE_GOOD ? "good" : res.ece > ECE_BAD ? "bad" : ""
+  }`;
   document.getElementById("tele-acc").textContent = `${(res.acc * 100).toFixed(1)}%`;
   document.getElementById("tele-nll").textContent = res.nll.toFixed(4);
 }
@@ -383,7 +392,7 @@ function drawGateCanvas() {
   const { ctx, w, h } = setupCanvas(canvas);
   ctx.clearRect(0, 0, w, h);
 
-  const pad = { l: 22, r: 22, t: 28, b: 36 };
+  const pad = GATE_PAD;
   const pw = w - pad.l - pad.r;
   const ph = h - pad.t - pad.b;
   const xS = (c) => pad.l + c * pw;
@@ -455,8 +464,7 @@ function drawGateCanvas() {
   const pillW = 54;
   const pillX = clamp(xGate - pillW / 2, pad.l, pad.l + pw - pillW);
   ctx.fillStyle = cyanCol;
-  ctx.beginPath();
-  ctx.roundRect(pillX, 4, pillW, 19, 5);
+  roundRectPath(ctx, pillX, 4, pillW, 19, 5);
   ctx.fill();
 
   ctx.fillStyle = "#08090a";
@@ -500,26 +508,59 @@ function scheduleCalAnim() {
   requestAnimationFrame(tick);
 }
 
+// ---------- DOM helpers (no innerHTML for config-sourced content) ----------
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function emptyEl(node) {
+  while (node.firstChild) node.removeChild(node.firstChild);
+}
+
+function renderLinks(container, defs) {
+  emptyEl(container);
+  for (const [label, href, primary] of defs) {
+    if (!isStr(href)) continue;
+    const a = el("a", primary ? "btn btn-primary" : "btn", label);
+    a.href = href;
+    if (!href.startsWith("#") && !href.startsWith("mailto:")) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+    container.appendChild(a);
+  }
+}
+
 // ---------- Populate Page ----------
 function renderPortrait(cfg) {
   const container = document.getElementById("portrait-media");
-  const initials = cfg.initials || cfg.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  emptyEl(container);
+  const name = isStr(cfg.name) ? cfg.name : "";
+  const initials = isStr(cfg.initials)
+    ? cfg.initials
+    : name
+        .split(/\s+/)
+        .map((w) => w[0] || "")
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
 
   const renderPlaceholder = () => {
-    container.innerHTML = `
-      <div class="portrait-placeholder">
-        <div class="monogram-ring">${initials}</div>
-        <div class="photo-hint">Add your photo path in portfolio-config.json</div>
-      </div>
-    `;
+    emptyEl(container);
+    const ph = el("div", "portrait-placeholder");
+    ph.appendChild(el("div", "monogram-ring", initials || "?"));
+    ph.appendChild(el("div", "photo-hint", "Portrait coming soon"));
+    container.appendChild(ph);
   };
 
-  if (cfg.photo && cfg.photo.trim()) {
+  if (isStr(cfg.photo)) {
     const img = document.createElement("img");
     img.src = cfg.photo;
-    img.alt = `${cfg.name} portrait`;
+    img.alt = `${name} portrait`;
     img.onerror = renderPlaceholder;
-    container.innerHTML = "";
     container.appendChild(img);
   } else {
     renderPlaceholder();
@@ -530,101 +571,103 @@ function renderPage(cfg) {
   document.title = `${cfg.name} — Personal Portfolio`;
   document.getElementById("nav-name").textContent = cfg.name;
   document.getElementById("hero-status").textContent = cfg.status_badge;
-  document.getElementById("hero-greeting").textContent = cfg.greeting || `Hi, I'm ${cfg.name}.`;
+  document.getElementById("hero-greeting").textContent =
+    cfg.greeting || `Hi, I'm ${cfg.name}.`;
   document.getElementById("hero-tagline").textContent = cfg.tagline;
   document.getElementById("hero-bio").textContent = cfg.bio;
   document.getElementById("portrait-name").textContent = cfg.name;
-  document.getElementById("portrait-affiliation").textContent = `${cfg.affiliation} · ${cfg.location}`;
+  document.getElementById("portrait-affiliation").textContent = [
+    cfg.affiliation,
+    cfg.location,
+  ]
+    .filter(isStr)
+    .join(" · ");
   document.getElementById("footer-name").textContent = cfg.name;
 
   renderPortrait(cfg);
 
-  const normalizeEmail = (val) => {
-    if (!val || !val.trim()) return "";
-    const trimmed = val.trim();
-    return trimmed.startsWith("mailto:") ? trimmed : `mailto:${trimmed}`;
-  };
+  const emailHref = isStr(cfg.links.email)
+    ? cfg.links.email.startsWith("mailto:")
+      ? cfg.links.email
+      : `mailto:${cfg.links.email}`
+    : "";
 
-  const emailHref = normalizeEmail(cfg.links?.email);
-  const xHref = cfg.links?.X || cfg.links?.x || "";
-
-  const heroActions = [
+  renderLinks(document.getElementById("hero-links"), [
     ["About Me ↓", "#about", true],
     ["View Project ↓", "#projects", false],
-    ["GitHub ↗", cfg.links?.github, false],
-    ["X ↗", xHref, false],
+    ["GitHub ↗", cfg.links.github, false],
+    ["X ↗", cfg.links.x, false],
     ["Email", emailHref, false],
-  ];
-  document.getElementById("hero-links").innerHTML = heroActions
-    .filter(([, href]) => Boolean(href && href.trim()))
-    .map(([label, href, primary]) => {
-      const ext =
-        href.startsWith("#") || href.startsWith("mailto:")
-          ? ""
-          : ' target="_blank" rel="noopener noreferrer"';
-      return `<a class="btn ${primary ? "btn-primary" : ""}" href="${href}"${ext}>${label}</a>`;
-    })
-    .join("");
+  ]);
 
-  document.getElementById("about-who").textContent = cfg.about.who_i_am;
-  document.getElementById("about-pursuing").textContent = cfg.about.what_im_pursuing;
-  document.getElementById("about-projects").textContent = cfg.about.what_projects_are_about;
+  document.getElementById("about-who").textContent = cfg.about.who_i_am || "";
+  document.getElementById("about-pursuing").textContent =
+    cfg.about.what_im_pursuing || "";
+  document.getElementById("about-projects").textContent =
+    cfg.about.what_projects_are_about || "";
 
-  document.getElementById("currently-strip").innerHTML = (cfg.currently || [])
-    .map(
-      (item) => `
-      <div class="current-item">
-        <div class="current-label">${item.label}</div>
-        <div class="current-val">${item.value}</div>
-      </div>
-    `
-    )
-    .join("");
+  const strip = document.getElementById("currently-strip");
+  emptyEl(strip);
+  for (const item of cfg.currently) {
+    const box = el("div", "current-item");
+    box.appendChild(el("div", "current-label", item.label || ""));
+    box.appendChild(el("div", "current-val", item.value || ""));
+    strip.appendChild(box);
+  }
 
-  document.getElementById("foundations-chips").innerHTML = (cfg.foundations || [])
-    .map((f) => `<span class="chip">${f}</span>`)
-    .join("");
+  const chips = document.getElementById("foundations-chips");
+  emptyEl(chips);
+  for (const f of cfg.foundations) {
+    chips.appendChild(el("span", "chip", f));
+  }
 
   const fp = cfg.featured_project;
-  document.getElementById("proj-tag").textContent = fp.tag;
-  document.getElementById("proj-title").textContent = fp.title;
-  document.getElementById("proj-summary").textContent = fp.summary;
-  document.getElementById("proj-stack").innerHTML = (fp.stack || [])
-    .map((s) => `<span class="stack-pill">${s}</span>`)
-    .join("");
-  document.getElementById("proj-highlights").innerHTML = (fp.highlights || [])
-    .map((h) => `<li>${h}</li>`)
-    .join("");
-  document.getElementById("cta-demo").href = fp.demo_path;
-  document.getElementById("cta-walkthrough").href = fp.walkthrough_path;
-  document.getElementById("cta-code").href = fp.code_path;
+  document.getElementById("proj-tag").textContent = fp.tag || "";
+  document.getElementById("proj-title").textContent = fp.title || "";
+  document.getElementById("proj-summary").textContent = fp.summary || "";
 
-  document.getElementById("reading-table").innerHTML = (cfg.reading_notes || [])
-    .map(
-      (r) => `
-      <div class="reading-row">
-        <div class="r-cite">${r.citation}</div>
-        <div class="r-title">${r.title}</div>
-        <div class="r-takeaway">${r.takeaway}</div>
-      </div>
-    `
-    )
-    .join("");
+  const stack = document.getElementById("proj-stack");
+  emptyEl(stack);
+  for (const s of fp.stack) {
+    stack.appendChild(el("span", "stack-pill", s));
+  }
 
-  const contactDefs = [
+  const highlights = document.getElementById("proj-highlights");
+  emptyEl(highlights);
+  for (const h of fp.highlights) {
+    highlights.appendChild(el("li", "", h));
+  }
+
+  const setCta = (id, href) => {
+    const a = document.getElementById(id);
+    if (isStr(href)) {
+      a.href = href;
+      a.hidden = false;
+    } else {
+      a.hidden = true;
+    }
+  };
+  setCta("cta-demo", fp.demo_path);
+  setCta("cta-walkthrough", fp.walkthrough_path);
+  setCta("cta-code", fp.code_path);
+
+  const reading = document.getElementById("reading-table");
+  emptyEl(reading);
+  for (const r of cfg.reading_notes) {
+    const row = el("div", "reading-row");
+    row.appendChild(el("div", "r-cite", r.citation || ""));
+    row.appendChild(el("div", "r-title", r.title || ""));
+    row.appendChild(el("div", "r-takeaway", r.takeaway || ""));
+    reading.appendChild(row);
+  }
+
+  renderLinks(document.getElementById("contact-links"), [
     ["Email Me", emailHref, true],
-    ["GitHub ↗", cfg.links?.github, false],
-    ["LinkedIn ↗", cfg.links?.linkedin, false],
-    ["X ↗", xHref, false],
-    ["Resume / CV", cfg.links?.resume, false],
-  ];
-  document.getElementById("contact-links").innerHTML = contactDefs
-    .filter(([, href]) => Boolean(href && href.trim()))
-    .map(([label, href, primary]) => {
-      const ext = href.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener noreferrer"';
-      return `<a class="btn ${primary ? "btn-primary" : ""}" href="${href}"${ext}>${label}</a>`;
-    })
-    .join("");
+    ["GitHub ↗", cfg.links.github, false],
+    ["LinkedIn ↗", cfg.links.linkedin, false],
+    ["X ↗", cfg.links.x, false],
+    ["Resume / CV", cfg.links.resume, false],
+  ]);
 }
 
 function bindEvents() {
@@ -637,22 +680,32 @@ function bindEvents() {
     tempSlider.value = targetT.toFixed(2);
     tempReadout.textContent = targetT.toFixed(2);
     presetBtns.forEach((b) => {
-      b.classList.toggle("active", Math.abs(parseFloat(b.dataset.temp) - targetT) < 0.03);
+      const active =
+        Math.abs(parseFloat(b.dataset.temp) - targetT) < 0.03;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
     });
     scheduleCalAnim();
   };
 
-  tempSlider.addEventListener("input", (e) => setTemperature(parseFloat(e.target.value)));
+  tempSlider.addEventListener("input", (e) =>
+    setTemperature(parseFloat(e.target.value))
+  );
   presetBtns.forEach((btn) =>
-    btn.addEventListener("click", () => setTemperature(parseFloat(btn.dataset.temp)))
+    btn.addEventListener("click", () =>
+      setTemperature(parseFloat(btn.dataset.temp))
+    )
   );
 
   const calCanvas = document.getElementById("cal-canvas");
   calCanvas.addEventListener("pointermove", (e) => {
     const rect = calCanvas.getBoundingClientRect();
-    const padL = 44;
-    const padR = 22;
-    const xNorm = clamp((e.clientX - rect.left - padL) / (rect.width - padL - padR), 0, 1);
+    const xNorm = clamp(
+      (e.clientX - rect.left - CAL_PAD.l) /
+        (rect.width - CAL_PAD.l - CAL_PAD.r),
+      0,
+      1
+    );
     calHover = { xNorm };
     drawCalibrationCanvas();
   });
@@ -674,8 +727,9 @@ function bindEvents() {
   const gateCanvas = document.getElementById("gate-canvas");
   const updateGateFromPointer = (clientX) => {
     const rect = gateCanvas.getBoundingClientRect();
-    const pad = 22;
-    const norm = (clientX - rect.left - pad) / (rect.width - pad * 2);
+    const norm =
+      (clientX - rect.left - GATE_PAD.l) /
+      (rect.width - GATE_PAD.l - GATE_PAD.r);
     setTau(norm);
   };
   gateCanvas.addEventListener("pointerdown", (e) => {
@@ -686,42 +740,67 @@ function bindEvents() {
   gateCanvas.addEventListener("pointermove", (e) => {
     if (draggingGate) updateGateFromPointer(e.clientX);
   });
-  gateCanvas.addEventListener("pointerup", () => {
+  const endGateDrag = () => {
     draggingGate = false;
-  });
+  };
+  gateCanvas.addEventListener("pointerup", endGateDrag);
+  gateCanvas.addEventListener("pointercancel", endGateDrag);
 
-  const saved = localStorage.getItem("portfolio-theme");
-  const initial = saved === "light" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", initial);
   const themeBtn = document.getElementById("theme-toggle");
-  themeBtn.textContent = initial === "dark" ? "Light" : "Dark";
+  const applyThemeButton = (theme) => {
+    const toLight = theme !== "light";
+    themeBtn.textContent = toLight ? "Light" : "Dark";
+    themeBtn.setAttribute(
+      "aria-label",
+      `Switch to ${toLight ? "light" : "dark"} theme`
+    );
+  };
+  const currentTheme =
+    document.documentElement.getAttribute("data-theme") === "light"
+      ? "light"
+      : "dark";
+  applyThemeButton(currentTheme);
   themeBtn.addEventListener("click", () => {
     const next =
-      document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.getAttribute("data-theme") === "dark"
+        ? "light"
+        : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("portfolio-theme", next);
-    themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+    storage.set("portfolio-theme", next);
+    applyThemeButton(next);
     drawCalibrationCanvas();
     drawGateCanvas();
   });
 
+  let resizeTimer = 0;
   window.addEventListener("resize", () => {
-    drawCalibrationCanvas();
-    drawGateCanvas();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      drawCalibrationCanvas();
+      drawGateCanvas();
+    }, 100);
   });
 }
 
 async function init() {
-  let config = DEFAULT_CONFIG;
-  try {
-    const resp = await fetch("../portfolio-config.json");
-    if (resp.ok) config = await resp.json();
-  } catch (_) {}
-
-  renderPage(config);
   bindEvents();
   drawCalibrationCanvas();
   drawGateCanvas();
+
+  let config = DEFAULTS;
+  try {
+    const resp = await fetch("./portfolio-config.json");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    config = mergeConfig(await resp.json());
+  } catch (err) {
+    console.warn(
+      "portfolio-config.json could not be loaded — using built-in fallbacks.",
+      err
+    );
+    config = mergeConfig(null);
+  }
+
+  renderPage(config);
 }
 
 init();
