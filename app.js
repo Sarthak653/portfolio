@@ -582,7 +582,6 @@ function renderPage(cfg) {
   ]
     .filter(isStr)
     .join(" · ");
-  document.getElementById("footer-name").textContent = cfg.name;
 
   renderPortrait(cfg);
 
