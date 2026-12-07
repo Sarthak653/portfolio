@@ -3,19 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Your Name</title>
+  <title>Sarthak Rimal — Portfolio</title>
+  <meta name="description" content="Sarthak Rimal — Computer Engineering undergraduate working on AI evaluations and safety. Interactive, math-first projects on model calibration and selective abstention." />
+  <meta name="theme-color" content="#07080a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sarthak Rimal — Portfolio" />
+  <meta property="og:description" content="Sarthak Rimal — Computer Engineering undergraduate working on AI evaluations and safety. Interactive, math-first projects on model calibration and selective abstention." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080a'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%2338bdf8' text-anchor='middle'%3ESR%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
+  <noscript>
+    <div class="noscript-note">
+      This site's interactive charts and content require JavaScript. Please enable it.
+    </div>
+  </noscript>
+
   <div class="backdrop" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">
         <span class="status-dot" aria-hidden="true"></span>
-        <span id="nav-name">Your Name</span>
+        <span id="nav-name">Sarthak Rimal</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#reading" class="hide-mobile">Reading</a>
@@ -26,31 +59,29 @@
   </header>
 
   <main id="top">
-    <!-- 1. Personal Hero (Who I am & What I'm Pursuing) -->
     <section class="hero" aria-label="Personal introduction">
       <div>
         <div class="status-pill">
           <span class="pulse" aria-hidden="true"></span>
-          <span id="hero-status">5th Sem Computer Engineering · Seeking AI Safety Fellowships</span>
+          <span id="hero-status">AI Safety &amp; Evaluation · Open to Research Fellowships</span>
         </div>
-        <h1 id="hero-greeting">Hi, I'm Your Name.</h1>
+        <h1 id="hero-greeting">Hi, I'm Sarthak.</h1>
         <p class="hero-tagline" id="hero-tagline"></p>
         <p class="hero-bio" id="hero-bio"></p>
-        <div class="hero-actions" id="hero-links"></div>
+        <div class="btn-row" id="hero-links"></div>
       </div>
 
       <div class="portrait-wrap">
         <div class="portrait-card">
           <div class="portrait-media" id="portrait-media"></div>
           <div class="portrait-meta">
-            <div class="portrait-name" id="portrait-name">Your Name</div>
-            <div class="portrait-sub" id="portrait-affiliation">Your University · Computer Engineering</div>
+            <div class="portrait-name" id="portrait-name">Sarthak Rimal</div>
+            <div class="portrait-sub" id="portrait-affiliation">Purbanchal University · Department of Computer Engineering · Biratnagar, Nepal</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. About Me & What My Projects Are About -->
     <section class="section" id="about">
       <div class="section-header">
         <div class="section-index">01 / ABOUT ME</div>
@@ -82,7 +113,6 @@
       <div class="chips-row" id="foundations-chips"></div>
     </section>
 
-    <!-- 3. Projects Section -->
     <section class="section" id="projects">
       <div class="section-header">
         <div class="section-index">02 / PROJECTS</div>
@@ -98,7 +128,7 @@
           <h3 id="proj-title"></h3>
           <p id="proj-summary"></p>
           <div class="stack-pills" id="proj-stack"></div>
-          <div class="hero-actions">
+          <div class="btn-row">
             <a class="btn btn-primary" id="cta-demo" href="../projects/01-eval-calibration/demo/index.html">
               Open Full Interactive Lab &rarr;
             </a>
@@ -112,12 +142,11 @@
         </div>
 
         <div>
-          <div class="cell-kicker" style="margin-bottom:0.65rem;">Key Takeaways</div>
+          <div class="cell-kicker">Key Takeaways</div>
           <ul class="highlights-list" id="proj-highlights"></ul>
         </div>
       </article>
 
-      <!-- Live Interactive Instruments (Ciechanowski-style preview of Project 01) -->
       <div class="instrument-grid">
         <div class="instrument-pane">
           <div class="pane-top">
@@ -128,20 +157,20 @@
               </p>
             </div>
             <div class="preset-pills" role="group" aria-label="Temperature presets">
-              <button class="preset-btn active" data-temp="1.00" type="button">Raw</button>
-              <button class="preset-btn" data-temp="2.63" type="button">Fit T*</button>
+              <button class="preset-btn active" data-temp="1.00" type="button" aria-pressed="true">Raw</button>
+              <button class="preset-btn" data-temp="2.63" type="button" aria-pressed="false">Fit T*</button>
             </div>
           </div>
 
           <div class="canvas-frame">
-            <canvas id="cal-canvas" aria-label="Interactive calibration curve"></canvas>
+            <canvas id="cal-canvas" role="img" aria-label="Interactive calibration curve"></canvas>
             <div class="canvas-hint">Hover curve to inspect · Drag slider</div>
           </div>
 
           <div class="slider-row">
-            <span class="slider-label">Temperature T</span>
+            <label class="slider-label" for="temp-slider">Temperature T</label>
             <input type="range" id="temp-slider" min="0.45" max="3.80" step="0.01" value="1.00" />
-            <span class="slider-readout" id="temp-readout">1.00</span>
+            <span class="slider-readout" id="temp-readout" aria-hidden="true">1.00</span>
           </div>
 
           <div class="telemetry">
@@ -171,14 +200,14 @@
           </div>
 
           <div class="canvas-frame">
-            <canvas id="gate-canvas" aria-label="Interactive abstention threshold gate"></canvas>
+            <canvas id="gate-canvas" role="img" aria-label="Interactive abstention threshold gate"></canvas>
             <div class="canvas-hint">Drag directly on canvas or use slider</div>
           </div>
 
           <div class="slider-row">
-            <span class="slider-label">Threshold &tau;</span>
+            <label class="slider-label" for="tau-slider">Threshold &tau;</label>
             <input type="range" id="tau-slider" min="0.00" max="0.92" step="0.01" value="0.58" />
-            <span class="slider-readout" id="tau-readout">0.58</span>
+            <span class="slider-readout" id="tau-readout" aria-hidden="true">0.58</span>
           </div>
 
           <div class="telemetry">
@@ -199,7 +228,6 @@
       </div>
     </section>
 
-    <!-- 4. Reading & Study Log -->
     <section class="section" id="reading">
       <div class="section-header">
         <div class="section-index">03 / READING LOG</div>
@@ -209,7 +237,6 @@
       <div class="reading-table" id="reading-table"></div>
     </section>
 
-    <!-- 5. Contact -->
     <section class="contact-banner" id="contact">
       <div>
         <h3>Let's Connect</h3>
@@ -217,14 +244,16 @@
           Always happy to chat about AI evaluations, safety fellowships, undergraduate research, or math-first coding projects.
         </p>
       </div>
-      <div class="hero-actions" id="contact-links"></div>
+      <div class="btn-row" id="contact-links"></div>
     </section>
-
-    <footer>
-      <div><span id="footer-name">Your Name</span> &middot; Computer Engineering (Sem 5)</div>
-      <div>Edit your photo, bio &amp; links in <code>portfolio-config.json</code></div>
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><span id="footer-name">Sarthak Rimal</span> &middot; Computer Engineering (Sem 5)</div>
+      <div>Biratnagar, Nepal</div>
+    </div>
+  </footer>
 
   <script src="./app.js"></script>
 </body>

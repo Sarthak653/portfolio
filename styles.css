@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
-
 :root {
   --bg: #07080a;
   --bg-elevated: #0d0f13;
@@ -155,7 +153,36 @@ a {
 main {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 0 1.5rem 5.5rem;
+  padding: 0 1.5rem;
+}
+
+/* ---------- Accessibility helpers ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 0 0 8px 0;
+  font-size: 0.85rem;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.noscript-note {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  text-align: center;
 }
 
 /* ---------- Personal Hero (Above the Fold) ---------- */
@@ -234,7 +261,7 @@ main {
   max-width: 56ch;
 }
 
-.hero-actions {
+.btn-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
@@ -825,10 +852,15 @@ h2 {
   max-width: 54ch;
 }
 
-footer {
-  margin-top: 3rem;
-  padding-top: 1.4rem;
+.site-footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5.5rem;
+}
+
+.footer-inner {
   border-top: 1px solid var(--border);
+  padding-top: 1.4rem;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -837,7 +869,18 @@ footer {
   color: var(--text-muted);
 }
 
-footer code {
-  font-family: var(--font-mono);
-  color: var(--text-secondary);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .btn:hover {
+    transform: none;
+  }
 }
