@@ -41,7 +41,3 @@ Both charts are deterministic (seeded PRNG) so the numbers never drift:
 - **Preview B — Abstention gate:** drag threshold `τ` to trade coverage for fewer wrong answers.
 
 Shared constants (plot padding, ECE thresholds) are defined once at the top of `app.js`.
-
-## Accessibility notes
-
-Skip link, labelled range inputs, `aria-pressed` preset toggles, `role="img"` canvases, and a `prefers-reduced-motion` override are built in.
